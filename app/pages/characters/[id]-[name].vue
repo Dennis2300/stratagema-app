@@ -532,38 +532,75 @@
               <div
                 v-for="piece in build.build_artifact"
                 :key="piece.id"
-                class="mb-2"
+                class="mb-3 rounded-2xl border border-white/10 bg-white/5 p-3"
               >
-                <div class="flex gap-3">
+                <div class="flex items-start gap-3">
+                  <!-- Image: never shrinks -->
                   <img
                     :src="piece.artifact_id.flower_img_url"
                     :alt="piece.artifact_id.name"
-                    class="w-20 h-20 rounded-xl rarity-5"
+                    class="w-20 h-20 shrink-0 rounded-xl rarity-5 object-cover"
                   />
-                  <div>
-                    <span class="badge badge-info badge-xs">
-                      {{ piece.piece_count }} Piece
-                    </span>
-                    <h6 class="border-b border-white mb-2">
-                      {{ piece.artifact_id.name }}
-                    </h6>
+
+                  <!-- Content: min-w-0 lets long text wrap inside the flex row -->
+                  <div class="min-w-0 flex-1">
+                    <!-- Header -->
                     <div
-                      v-if="piece.piece_count === 4"
-                      class="text-xs text-white/66 space-y-1"
+                      class="flex items-start justify-between gap-2 border-b border-white/20 pb-1.5 mb-2"
                     >
-                      <p>
+                      <h6 class="font-semibold leading-snug wrap-break-words">
+                        {{ piece.artifact_id.name }}
+                      </h6>
+                      <span class="badge badge-info badge-sm shrink-0">
+                        {{ piece.piece_count }} Piece
+                      </span>
+                    </div>
+
+                    <!-- 4-piece build: show both bonuses -->
+                    <div v-if="piece.piece_count === 4" class="space-y-2">
+                      <div class="border-l-2 border-info/60 pl-2.5">
+                        <p
+                          class="text-[11px] font-semibold uppercase tracking-wide text-info"
+                        >
+                          2 Piece
+                        </p>
+                        <p
+                          class="text-sm leading-relaxed text-white/70 wrap-break-words"
+                        >
+                          {{ piece.artifact_id.two_piece_bonus_id.name }}
+                        </p>
+                      </div>
+
+                      <div class="border-l-2 border-warning/60 pl-2.5">
+                        <p
+                          class="text-[11px] font-semibold uppercase tracking-wide text-warning"
+                        >
+                          4 Piece
+                        </p>
+                        <p
+                          class="text-sm leading-relaxed text-white/70 wrap-break-words"
+                        >
+                          {{ piece.artifact_id.four_piece_bonus }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- 2-piece build: show only the 2-piece bonus -->
+                    <div
+                      v-else-if="piece.piece_count === 2"
+                      class="border-l-2 border-info/60 pl-2.5"
+                    >
+                      <p
+                        class="text-[11px] font-semibold uppercase tracking-wide text-info"
+                      >
+                        2 Piece
+                      </p>
+                      <p
+                        class="text-sm leading-relaxed text-white/80 wrap-break-words"
+                      >
                         {{ piece.artifact_id.two_piece_bonus_id.name }}
                       </p>
-                      <p>
-                        {{ piece.artifact_id.four_piece_bonus }}
-                      </p>
                     </div>
-                    <p
-                      v-if="piece.piece_count === 2"
-                      class="text-xs text-white/80"
-                    >
-                      {{ piece.artifact_id.two_piece_bonus_id.name }}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -682,7 +719,6 @@
                 </p>
               </div>
             </div>
-
           </div>
         </section>
 
