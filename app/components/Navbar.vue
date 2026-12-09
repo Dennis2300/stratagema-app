@@ -32,8 +32,8 @@
 
       <!-- Right -->
       <div class="navbar-end">
-        <!-- Desktop: About -->
-        <ul class="flex items-center gap-1">
+        <!-- Desktop: Current Banner -->
+        <ul class="items-center gap-1 hidden md:block">
           <li>
             <NuxtLink
               to="/current-banner"
