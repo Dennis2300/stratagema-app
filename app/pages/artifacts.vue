@@ -56,10 +56,12 @@
         >
           <figure class="flex items-center gap-2">
             <img
+              v-if="artifact.flower_img_url"
               class="w-12 h-12 md:w-18 md:h-18 mask mask-squircle"
               :src="artifact.flower_img_url"
               :alt="artifact.name"
             />
+            <div v-else class="w-12 h-12 md:w-18 md:h-18 mask mask-squircle" />
             <figcaption class="space-y-1">
               <div class="text-sm md:text-xl">{{ artifact.name }}</div>
             </figcaption>
@@ -83,7 +85,10 @@
         >
           <div class="overflow-hidden">
             <div class="p-4 border-t border-white/25 space-y-4">
-              <div class="flex justify-around items-center">
+              <div
+                v-if="artifact.flower_img_url"
+                class="flex justify-around items-center"
+              >
                 <img
                   class="w-12 h-12 md:w-16 md:h-16"
                   :src="artifact.flower_img_url"
@@ -154,6 +159,7 @@ const {
     .schema("genshin_impact")
     .from("artifacts")
     .select("*,two_piece_bonus_id(*)")
+    .order("is_new", { ascending: false })
     .order("name", { ascending: true });
   if (error) throw error;
 
