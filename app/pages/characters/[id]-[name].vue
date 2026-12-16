@@ -346,67 +346,55 @@
           </div>
         </section>
 
-        <!-- Waepons -->
+        <!-- Weapons -->
         <section v-if="sortedWeapons.length > 0" class="px-4 md:px-0">
-          <span class="text-xs text-white/50 italic"
-            >Best weapons for {{ character.name }}</span
-          >
-          <div class="flex items-center gap-2 mb-2">
-            <div class="h-9 w-1 rounded-full bg-white"></div>
-            <h2>Best Weapons</h2>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-10 w-1 rounded-full bg-white"></div>
+            <div>
+              <h2 class="leading-tight">Best Weapons</h2>
+              <p class="text-xs text-white/50 italic">
+                Recommended for {{ character.name }}
+              </p>
+            </div>
           </div>
 
-          <div class="min-h-[25vh] space-y-3">
-            <div
-              v-for="w in sortedWeapons"
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            <NuxtLink
+              v-for="(w, i) in sortedWeapons"
               :key="w.weapon.id"
-              class="p-4 bg-base-300/90 rounded-lg group hover:bg-base-300 hover:cursor-pointer"
+              :to="`/weapons/${w.weapon.id}-${slugify(w.weapon.name)}`"
+              class="group relative flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-base-300/90 p-4 text-center transition"
             >
-              <NuxtLink
-                :to="`/weapons/${w.weapon.id}-${slugify(w.weapon.name)}`"
+              <!-- Rank badge -->
+              <span
+                class="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-base-100/60 text-xs font-semibold"
               >
-                <div class="flex justify-between items-center">
-                  <figure class="flex items-center gap-4">
-                    <img
-                      class="w-20 h-20 mask mask-squircle"
-                      :class="`rarity-${w.weapon.rarity}`"
-                      :src="w.weapon.img_url"
-                      :alt="w.weapon.name"
-                    />
-                    <figcaption>
-                      <h5 class="group-hover:underline">
-                        {{ w.weapon.name }}
-                      </h5>
-                      <span class="text-info">
-                        {{ w.weapon.stat.replace("%", "") }}:
-                        {{ w.weapon.stat_value
-                        }}{{ w.weapon.stat === "Elemental Mastery" ? "" : "%" }}
-                      </span>
-                    </figcaption>
-                  </figure>
-                  <div
-                    class="pr-4 group-hover:translate-x-2 transition duration-300"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      fill="currentColor"
-                      class="bi bi-caret-right-fill"
-                      viewBox="0 0 16 16"
-                    >
-                      <path
-                        d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"
-                      />
-                    </svg>
-                  </div>
-                </div>
-                <div v-if="w.details">
-                  <div class="divider m-0" />
-                  <p class="text-sm">{{ w.details }}</p>
-                </div>
-              </NuxtLink>
-            </div>
+                {{ i + 1 }}
+              </span>
+
+              <img
+                :src="w.weapon.img_url"
+                :alt="w.weapon.name"
+                loading="lazy"
+                class="h-28 w-28 object-contain transition rounded-2xl"
+                :class="`rarity-${w.weapon.rarity}`"
+              />
+
+              <h6
+                class="line-clamp-2 text-sm font-medium group-hover:underline"
+              >
+                {{ w.weapon.name }}
+              </h6>
+
+              <div class="flex flex-wrap justify-center gap-1.5 text-xs">
+                <span class="rounded-full bg-white/10 px-2 py-0.5">
+                  {{ w.weapon.stat }}
+                </span>
+                <span class="rounded-full bg-white/10 px-2 py-0.5">
+                  ATK {{ w.weapon.base_atk }}
+                </span>
+              </div>
+            </NuxtLink>
           </div>
         </section>
 
