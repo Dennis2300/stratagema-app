@@ -1,15 +1,16 @@
 <template>
-  <div v-if="pending" class="h-screen flex justify-center items-center">
+  <div v-if="pending" class="h-156 flex justify-center items-center">
+    <!-- Loader -->
     <span class="loader"></span>
   </div>
-
-  <div v-else-if="error" class="h-screen flex justify-center items-center">
+  <!-- Error -->
+  <div v-else-if="error" class="h-156 flex justify-center items-center">
     <ErrorMessage :error="error" />
   </div>
 
-  <article v-else-if="currentVersion" class="h-screen w-screen">
+  <article v-else-if="currentVersion">
     <div
-      class="hero min-h-screen"
+      class="hero min-h-192"
       :style="`background-image: url(${currentVersion.img_url})`"
     >
       <div class="hero-overlay bg-black/66"></div>

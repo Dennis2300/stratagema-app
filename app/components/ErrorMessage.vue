@@ -4,7 +4,7 @@
       class="w-32 h-32"
       src="https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/11/17/35428890/b6153550f3f0257394a1d55aa3a7638d_6266986972528057193.png?x-oss-process=image%2Fformat%2Cwebp"
     />
-    <h1>Something went wrong!</h1>
+    <h1 class="text-center">Something went wrong!</h1>
     <div role="alert" class="alert alert-error">
       <svg
         xmlns="http://www.w3.org/2000/svg"

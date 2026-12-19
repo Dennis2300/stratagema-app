@@ -22,12 +22,13 @@ export default defineNuxtConfig({
         "/redeem-codes",
         "/current-banner",
         "/about",
-        "/privacy-policy"
+        "/privacy-policy",
       ],
     },
   },
   app: {
     head: {
+      htmlAttrs: { "data-theme": "forest" },
       title: "Stratagema",
       titleTemplate: "Stratagema | Simple Genshin Impact Build Guides",
       link: [
@@ -35,6 +36,20 @@ export default defineNuxtConfig({
         {
           rel: "preload",
           href: "/fonts/Inter-Regular.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossorigin: "anonymous",
+        },
+        {
+          rel: "preload",
+          href: "/fonts/Genshin.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossorigin: "anonymous",
+        },
+        {
+          rel: "preload",
+          href: "/fonts/Poppins-Regular.woff2",
           as: "font",
           type: "font/woff2",
           crossorigin: "anonymous",

@@ -3,11 +3,12 @@
 
 /* ---------- Theme tokens ---------- */
 @theme {
-  --text-h1: clamp(2rem, 1.4rem + 3vw, 2.986rem);
-  --text-h2: clamp(1.75rem, 1.3rem + 2.2vw, 2.488rem);
-  --text-h3: clamp(1.5rem, 1.2rem + 1.5vw, 2.074rem);
-  --text-h4: clamp(1.3rem, 1.1rem + 1vw, 1.728rem);
-  --text-h5: clamp(1.15rem, 1rem + 0.6vw, 1.44rem);
+  /* Fluid type: scales from 320px to 1280px viewport */
+  --text-h1: clamp(2rem, 1.667rem + 1.667vw, 3rem);
+  --text-h2: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --text-h3: clamp(1.5rem, 1.333rem + 0.833vw, 2rem);
+  --text-h4: clamp(1.3rem, 1.15rem + 0.75vw, 1.75rem);
+  --text-h5: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
   --text-h6: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
 
   --font-inter: "Inter", system-ui, sans-serif;
@@ -16,38 +17,42 @@
 }
 
 @plugin "daisyui/theme" {
-  name: "dark";
+  name: "forest";
   default: false;
   prefersdark: false;
   color-scheme: "dark";
-  --color-base-100: oklch(14% 0.005 285.823);
-  --color-base-200: oklch(21% 0.006 285.885);
-  --color-base-300: oklch(27% 0.006 286.033);
-  --color-base-content: oklch(96% 0.001 286.375);
-  --color-primary: oklch(78% 0.115 274.713);
-  --color-primary-content: oklch(25% 0.09 281.288);
-  --color-secondary: oklch(87% 0.15 154.449);
-  --color-secondary-content: oklch(26% 0.065 152.934);
-  --color-accent: oklch(85% 0.138 181.071);
-  --color-accent-content: oklch(27% 0.046 192.524);
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(98% 0 0);
-  --color-info: oklch(58% 0.158 241.966);
-  --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(62% 0.194 149.214);
-  --color-success-content: oklch(98% 0.018 155.826);
-  --color-warning: oklch(64% 0.222 41.116);
-  --color-warning-content: oklch(98% 0.016 73.684);
-  --color-error: oklch(57% 0.245 27.325);
-  --color-error-content: oklch(97% 0.013 17.38);
-  --radius-selector: 0.5rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0rem;
+
+  --color-base-100: oklch(20.84% 0.008 17.911);
+  --color-base-200: oklch(18.522% 0.007 17.911);
+  --color-base-300: oklch(16.203% 0.007 17.911);
+  --color-base-content: oklch(83.768% 0.001 17.911);
+
+  --color-primary: oklch(68.628% 0.185 148.958);
+  --color-primary-content: oklch(0% 0 0);
+  --color-secondary: oklch(69.776% 0.135 168.327);
+  --color-secondary-content: oklch(13.955% 0.027 168.327);
+  --color-accent: oklch(70.628% 0.119 185.713);
+  --color-accent-content: oklch(14.125% 0.023 185.713);
+  --color-neutral: oklch(30.698% 0.039 171.364);
+  --color-neutral-content: oklch(86.139% 0.007 171.364);
+
+  --color-info: oklch(72.06% 0.191 231.6);
+  --color-info-content: oklch(0% 0 0);
+  --color-success: oklch(64.8% 0.15 160);
+  --color-success-content: oklch(0% 0 0);
+  --color-warning: oklch(84.71% 0.199 83.87);
+  --color-warning-content: oklch(0% 0 0);
+  --color-error: oklch(71.76% 0.221 22.18);
+  --color-error-content: oklch(0% 0 0);
+
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
   --depth: 0;
-  --noise: 1;
+  --noise: 0;
 }
 
 /* ---------- Fonts ---------- */
@@ -76,123 +81,84 @@
 }
 
 /* ---------- Base ---------- */
-html {
-  scroll-behavior: smooth;
-  overscroll-behavior: none;
+@layer base {
+  html {
+    overscroll-behavior: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-inter);
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-genshin);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 { font-size: var(--text-h1); font-weight: 700; line-height: 1.1; }
+  h2 { font-size: var(--text-h2); font-weight: 700; line-height: 1.15; }
+  h3 { font-size: var(--text-h3); }
+  h4 { font-size: var(--text-h4); }
+  h5 { font-size: var(--text-h5); }
+  h6 { font-size: var(--text-h6); }
 }
 
-body {
-  font-family: var(--font-inter);
-  font-weight: 600;
-  color: var(--color-base-content);
-}
+/* ---------- Components ---------- */
+@layer components {
+  /* Rarity tiers: each class only defines its 5 gradient stops */
+  [class*="rarity-"] {
+    --rarity-glow: color-mix(in oklab, var(--rarity-c4) 25%, transparent);
 
-/* ---------- Headings ---------- */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-genshin);
-  font-weight: 600;
-}
+    color: #fff;
+    background: linear-gradient(
+      135deg,
+      var(--rarity-c0) 0%,
+      var(--rarity-c1) 25%,
+      var(--rarity-c2) 50%,
+      var(--rarity-c3) 75%,
+      var(--rarity-c4) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      0 0 10px var(--rarity-glow);
+  }
 
-h1 {
-  font-size: var(--text-h1);
-  font-weight: 700;
-  line-height: 1;
-}
-h2 {
-  font-size: var(--text-h2);
-  font-weight: 700;
-}
-h3 {
-  font-size: var(--text-h3);
-}
-h4 {
-  font-size: var(--text-h4);
-}
-h5 {
-  font-size: var(--text-h5);
-}
-h6 {
-  font-size: var(--text-h6);
-}
+  .rarity-5 {
+    --rarity-c0: #5a3b12; --rarity-c1: #7b5317; --rarity-c2: #9d6c1d;
+    --rarity-c3: #c58b2b; --rarity-c4: #e0b04d;
+  }
+  .rarity-4 {
+    --rarity-c0: #2f1f46; --rarity-c1: #4a3268; --rarity-c2: #66458c;
+    --rarity-c3: #8a64b7; --rarity-c4: #b49ce0;
+  }
+  .rarity-3 {
+    --rarity-c0: #0b2f4a; --rarity-c1: #0f4f70; --rarity-c2: #146d91;
+    --rarity-c3: #2189ad; --rarity-c4: #42afd0;
+  }
+  .rarity-2 {
+    --rarity-c0: #1a3a1f; --rarity-c1: #285530; --rarity-c2: #397245;
+    --rarity-c3: #4f9760; --rarity-c4: #74c084;
+  }
+  .rarity-1 {
+    --rarity-c0: #2e2e2e; --rarity-c1: #4a4a4a; --rarity-c2: #686868;
+    --rarity-c3: #8a8a8a; --rarity-c4: #b0b0b0;
+  }
 
-/* ---------- Rarity tiers ---------- */
-[class*="rarity-"] {
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 0 10px var(--rarity-glow);
-}
-
-.rarity-5 {
-  --rarity-glow: rgba(197, 139, 43, 0.25);
-  background: linear-gradient(
-    135deg,
-    #5a3b12 0%,
-    #7b5317 20%,
-    #9d6c1d 45%,
-    #c58b2b 70%,
-    #e0b04d 100%
-  );
-}
-
-.rarity-4 {
-  --rarity-glow: rgba(138, 100, 183, 0.25);
-  background: linear-gradient(
-    135deg,
-    #2f1f46 0%,
-    #4a3268 25%,
-    #66458c 50%,
-    #8a64b7 75%,
-    #b49ce0 100%
-  );
-}
-
-.rarity-3 {
-  --rarity-glow: rgba(33, 137, 173, 0.25);
-  background: linear-gradient(
-    135deg,
-    #0b2f4a 0%,
-    #0f4f70 20%,
-    #146d91 45%,
-    #2189ad 70%,
-    #42afd0 100%
-  );
-}
-
-.rarity-2 {
-  --rarity-glow: rgba(79, 151, 96, 0.25);
-  background: linear-gradient(
-    135deg,
-    #1a3a1f 0%,
-    #285530 25%,
-    #397245 50%,
-    #4f9760 75%,
-    #74c084 100%
-  );
-}
-
-.rarity-1 {
-  --rarity-glow: rgba(138, 138, 138, 0.25);
-  background: linear-gradient(
-    135deg,
-    #2e2e2e 0%,
-    #4a4a4a 25%,
-    #686868 50%,
-    #8a8a8a 75%,
-    #b0b0b0 100%
-  );
-}
-
-/* ---------- Utilities ---------- */
-.code-input {
-  font-family: "Courier New", monospace;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  user-select: text;
-  cursor: text;
+  .code-input {
+    font-family: "Courier New", monospace;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    user-select: text;
+    cursor: text;
+  }
 }
